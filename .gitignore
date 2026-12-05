@@ -164,3 +164,6 @@ site/playground-licenses.txt
 *.pt
 *.pth
 *.safetensors
+*.pt
+*.pth
+*.safetensors
