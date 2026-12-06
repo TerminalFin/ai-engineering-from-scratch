@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 nvidia/cuda:12.4.1-devel-ubuntu22.04
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
@@ -42,10 +42,14 @@ RUN python -m pip install --no-cache-dir \
     accelerate \
     safetensors
 
+RUN python -m pip install --no-cache-dir --ignore-installed blinker \
+    && python -m pip install --no-cache-dir flask
+
 WORKDIR /workspace
 
 VOLUME ["/workspace", "/models"]
 
 EXPOSE 8888
+EXPOSE 5000
 
 CMD ["python"]
